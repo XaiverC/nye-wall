@@ -86,7 +86,7 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <li>金門：媒體列為 LINE TV 播出，無 YouTube 單場連結。</li>
 <li>宜蘭羅東：媒體列為宜蘭新聞 YouTube，未查得單場連結。</li>
 <li>基隆、苗栗、南投、澎湖：YouTube 搜尋未查得今晚單場直播。</li></ul>
-<p>目前表演者依主辦與媒體公布的節目表顯示，實際出場可能提前或延後。標「推估」者為主辦只公布順序。觀看人數為各場目前顯示來源的 YouTube 同時觀看數，約每 2 分鐘更新，元旦 01:05 停止。</p>
+<p>目前表演者依主辦與媒體公布的節目表顯示，實際出場可能提前或延後。標「推估」者為主辦只公布順序。觀看人數為各場目前顯示來源的 YouTube 同時觀看數，數字的取得時間標在「依觀看人數排序」按鈕上。</p>
 <p>直播源於 2026/12/31 18:35 至 18:40 逐支在 YouTube 核對頻道、排定時間與嵌入權限。直播連結每年更換，隔年須重新查核。</p></section>
 </main>
 <script>
@@ -148,11 +148,12 @@ function act(c){
 }
 const E=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const line=c=>{const a=act(c);return a.no?`<span>${a.a}</span>`:`${a.est?'<span>推估 </span>':''}<b>${E(a.a)}</b>${a.b?` <span>接 ${E(a.b)}</span>`:''}`};
-let V={},Vt=0,rank=true,R=C.map(c=>c.i),lay=15,page=0;
+// 觀看人數快照；若有 data 分支的即時資料會自動取代
+let V={"CxXm4gmvFmE":75805,"nn5PwwEYSwI":11,"u50KS2eRr2M":13543,"s_I75h3MDQA":6,"ZEMGY882CTY":21193,"z_fY1pj1VBw":248,"qi_4frDdrHA":1688,"zPhqwstPvJU":30549,"ZedaDD-tmMY":935,"R8mwSzwsb8M":19,"K40ILwr9-yk":1062,"ARreFcj_WFk":12662,"sKKEEsO1cRU":16958,"nKZtpu-kq9U":4715,"tE_Ggfhwon0":49576,"reytmFj6WWA":449,"QpAJGpK2OU0":10601,"ekDyQLcHpes":53,"yEp1J9SnHts":6,"gPkW6v9b_Uk":290,"-6fN3CMpabQ":47,"TpoWVegk_-Q":4434,"vgK_QGh9uAI":26,"0ha4RoP9cfY":2684,"WySKTYsz5RQ":745,"FmJwDmItu2Y":16,"iewf2EtPVis":1045,"eU_FmspT3F4":18},Vt=1798717929829,live=false,rank=true,R=C.map(c=>c.i),lay=15,page=0;
 const vw=c=>V[src(c).id],fm=n=>n>=1e4?(n/1e4).toFixed(1)+'萬':n.toLocaleString();
 // 依目前顯示來源的同時觀看人數排序；取兩位有效數字，相近時維持原順序避免跳動
 function sortR(){
- if(!rank||!Vt||Date.now()-Vt>9e5)R=C.map(c=>c.i);
+ if(!rank)R=C.map(c=>c.i);
  else{const g=c=>+(vw(c)??0).toPrecision(2),up=c=>src(c).t<=Date.now()?0:1,o=R.slice();
   R=[...C].sort((a,b)=>up(a)-up(b)||g(b)-g(a)||o.indexOf(a.i)-o.indexOf(b.i)).map(c=>c.i)}
  place();
@@ -163,8 +164,8 @@ async function pull(){
  if(blocked)return;
  const get=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()};let d;
  try{d=await get('https://raw.githubusercontent.com/XaiverC/nye-wall/data/counts.json?t='+(Date.now()/6e4|0))}catch(e){}
- if(!d||Date.now()-d.t>3e5)try{d=await get('https://api.github.com/repos/XaiverC/nye-wall/contents/counts.json?ref=data',{headers:{Accept:'application/vnd.github.raw'}})}catch(e){}
- if(d&&d.t>Vt){V=d.v;Vt=d.t;sortR();sync()}
+ if(live&&(!d||Date.now()-d.t>3e5))try{d=await get('https://api.github.com/repos/XaiverC/nye-wall/contents/counts.json?ref=data',{headers:{Accept:'application/vnd.github.raw'}})}catch(e){}
+ if(d&&d.t>Vt){V=d.v;Vt=d.t;live=true;sortR();sync()}
 }
 function status(c){
  const s=src(c);
@@ -227,9 +228,9 @@ function paint(){
   else if(!wall&&c.i===cur&&main&&!mainDead)c.live=isLive(main);
   const [k,t]=status(c);c.st.className='st '+k;c.st.textContent=t;const v=c.live&&vw(c);c.tm.textContent=v?(wall?'':short(c)+'　')+fm(v)+(wall?'':'人'):short(c);const l=line(c);if(c.pl!==l){c.pl=l;c.pf.innerHTML=l}
   c.el.classList.toggle('cur',!wall&&c.i===cur);c.el.classList.toggle('ear',ear===c);c.ab.hidden=!c.p;c.ab.setAttribute('aria-pressed',ear===c);setCard(c)});
- [['b15',lay===15],['b8',lay===8],['p1',page===0],['p2',page===1],['rk',rank]].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));$('p1').hidden=$('p2').hidden=lay===15;
+ [['b15',lay===15],['b8',lay===8],['p1',page===0],['p2',page===1],['rk',rank]].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));$('p1').hidden=$('p2').hidden=lay===15;$('rk').textContent='依觀看人數排序（'+hm(Vt)+'）';
  const c=C[cur],[k,t]=status(c);
- $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`+(vw(c)?`，${fm(vw(c))} 人觀看`:'');sched(c);$('mo').href=url(src(c));
+ $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`+(vw(c)?`，${fm(vw(c))} 人觀看（${hm(Vt)}）`:'');sched(c);$('mo').href=url(src(c));
  $('snd').textContent=sound?'關聲音':'開聲音';$('snd').className=sound?'on':'';$('snd').setAttribute('aria-pressed',sound);
  $('pat').setAttribute('aria-pressed',!!patrol);$('pat').textContent=patrol&&Date.now()>=LOCK?'巡邏：已鎖定101':'巡邏 10 秒';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===want));
