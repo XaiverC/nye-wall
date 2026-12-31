@@ -45,7 +45,7 @@ h1{font-size:20px;margin:0;flex:1}
 .card strong{color:var(--ink);font-size:15px}
 .card a{color:#8ecbff;position:relative;z-index:3;padding:6px}
 #mv .card{font-size:16px;gap:8px}#mv .card strong{font-size:24px}
-#clk,.wall #nhk{display:none}
+#clk{display:none}
 #bar{display:none}
 .wall{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column}
 .wall.rot{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
@@ -56,7 +56,7 @@ h1{font-size:20px;margin:0;flex:1}
 .wall .h{font-size:12px;line-height:1.25;padding:1px 5px;overflow:hidden}.wall .h b{flex-basis:100%}.wall .st{font-size:11px}
 .wall .st::before{width:6px;height:6px;margin-inline-end:3px}
 .wall .card{font-size:11px;padding:2px;gap:0}.wall .card strong{font-size:12px}.wall .card a{padding:2px}
-.wall #clk{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--rack);font-size:11px;line-height:1.3;color:var(--dim);overflow:hidden}
+.wall #clk{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--rack);font-size:11px;line-height:1.3;color:var(--dim);overflow:hidden}
 #clk b{font-size:clamp(14px,2.2vmax,30px);color:var(--ink)}#clk b+span+b{color:var(--wait)}
 body.lock{overflow:hidden}
 section h2{font-size:18px;margin:24px 0 6px}
@@ -69,10 +69,10 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <div id="mb"><b id="mn"></b><span id="ms" class="st"></span><span class="n" id="mt" style="font-size:14px;color:var(--dim);order:9;flex:1 0 100%"></span><span style="flex:1"></span><button id="snd" aria-pressed="false">開聲音</button><a class="b" id="mo" target="_blank" rel="noopener">原直播</a></div>
 <div class="row" id="src"></div></div>
 <div class="row"><button id="full">全牆 6×3</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
-<div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="17">全部 17</button></div>
-<div id="box"><div id="bar"><b>監控牆 17 路</b><span id="hint">全部靜音。點任一格放大到主螢幕</span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
-<section><h2>沒有列入牆面的場次</h2>
-<ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 沒有 YouTube 直播，NHK ONE 限日本境內，因此只提供時段狀態與官方連結。</li>
+<div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="15">全部 15</button></div>
+<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint">全部靜音。點任一格放大到主螢幕</span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
+<section><h2>無法同牆播放的場次</h2>
+<ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 未提供 YouTube 直播。NHK ONE 綜合台直播限日本境內且不能嵌入；台灣可看有線電視的 <a target="_blank" rel="noopener" href="https://nhkworldpremium.com/en/">NHK World Premium</a>，元旦 06:20 重播。</li>
 <li>雲林斗六：縣府頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ/streams">雲林縣政府直播頁</a></li>
 <li>馬祖：馬祖日報頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCyb7VeR1yvYF0VKdaMG__Mw/streams">馬祖日報直播頁</a></li>
 <li>金門：媒體列為 LINE TV 播出，無 YouTube 單場連結。</li>
@@ -94,11 +94,9 @@ const C=[
 {n:'台中水湳',s:[S('ARreFcj_WFk','三立新聞網',19,'00'),S('iewf2EtPVis','三立娛樂',19,'00')]},
 {n:'台中麗寶',s:[S('reytmFj6WWA','三立新聞網',21,'00'),S('vgK_QGh9uAI','三立娛樂',21,'00'),S('R8mwSzwsb8M','民視新聞網',23,50)]},
 {n:'彰化田中',s:[S('gPkW6v9b_Uk','東森新聞',18,55)]},
-{n:'雲林劍湖山',s:[S('PSFGwBnU3FQ','民視新聞網',23,50),S('8_zJ-HQsgU0','台視新聞',23,50),S('SJhgwMuP66M','三立新聞網',23,55)]},
 {n:'嘉義市',s:[S('K40ILwr9-yk','嘉義+1',18,'00')]},
 {n:'台南',s:[S('sKKEEsO1cRU','TVBS NEWS',18,'00')]},
 {n:'高雄夢時代',s:[S('QpAJGpK2OU0','壹電視',18,55)]},
-{n:'高雄義大',s:[S('RIeUDy29hOM','民視新聞網',23,50),S('nnx5s6DxuoE','台視新聞',23,50),S('I5q3weB3IA8','三立新聞網',23,55)]},
 {n:'屏東東港',s:[S('WySKTYsz5RQ','民視新聞網',17,30),S('ekDyQLcHpes','東港好鎮',17,30)]},
 {n:'台東',s:[S('tE_Ggfhwon0','臺東縣政府',17,30)]},
 {n:'花蓮',s:[S('nKZtpu-kq9U','東森新聞',19,'00')]},
@@ -107,7 +105,7 @@ const $=i=>document.getElementById(i),url=s=>'https://www.youtube.com/watch?v='+
 hm=t=>new Date(t).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,hour:'2-digit',minute:'2-digit'}),
 p2=x=>String(x).padStart(2,'0');
 let cur=0,want=8,wall=false,patrol=null,sound=false,blocked=false,ready=false,main=null,mainKey='',mainDead=false,mainAt=0,lockDone=false,touched=false;
-try{const w=+localStorage.nyeN;if([5,8,17].includes(w))want=w}catch(e){}
+try{const w=+localStorage.nyeN;if([5,8,15].includes(w))want=w}catch(e){}
 // 台北101 煙火台開播前先播象山即時影像，23:50 自動切回
 C[0].k=Date.now()<T(23,50)?4:0;
 C.forEach((c,i)=>{c.i=i;c.k??=0;c.bad=new Set;c.live=false;c.p=null;c.dead=false});
@@ -121,7 +119,7 @@ function status(c){
  if(s.t>Date.now())return['','未開播'];
  return['',c.p||c.i===cur&&main?'連線中':'應已開播'];
 }
-$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>NHK 無公開直播</strong><span>第四台 NHK World Premium</span><span><a href="https://nhkworldpremium.com/en/" target="_blank" rel="noopener">節目表</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">官網曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
+$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
 C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');
  e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(wall)setWall(false);select(c.i);scrollTo({top:0})}});
 const fit=e=>{const w=e.clientWidth,h=e.clientHeight,k=Math.min(w/400,h/225);e.firstElementChild.style.transform=`scale(${k}) translate(-50%,-50%)`};
@@ -199,8 +197,8 @@ function step(){if(Date.now()>=LOCK){if(cur!==0)select(0);return}select((cur+1)%
 function rot(){$('box').classList.toggle('rot',wall&&innerHeight>innerWidth)}
 function setWall(v){
  wall=v;$('box').classList.toggle('wall',v);document.body.classList.toggle('lock',v);rot();
- if(v){stopPatrol();sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:17;$('hint').textContent=blocked?'點格內連結開啟原直播':want===5?'省流量模式，只播 5 路':'全部靜音。點任一格放大到主螢幕，卡頓請改省流量';$('exit').focus({preventScroll:true})}
- else{try{const w=+localStorage.nyeN;want=[5,8,17].includes(w)?w:8}catch(e){want=8}loadMain()}
+ if(v){stopPatrol();sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:15;$('hint').textContent=blocked?'點格內連結開啟原直播':want===5?'省流量模式，只播 5 路':'全部靜音。點任一格放大到主螢幕，卡頓請改省流量';$('exit').focus({preventScroll:true})}
+ else{try{const w=+localStorage.nyeN;want=[5,8,15].includes(w)?w:8}catch(e){want=8}loadMain()}
  sync();
 }
 function block(){
