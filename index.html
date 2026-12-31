@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>跨年監控牆</title>
+<meta name="claude:search" content="2026/12/31 台灣各縣市跨年晚會與煙火直播的保全監控室螢幕牆。中央主螢幕加各縣市小螢幕，標示城市、開播時間與狀態，可切全牆 6×3、巡邏輪播與省流量模式，無法嵌入時提供 YouTube 原直播連結。">
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--rack:#141c25;--line:#2b3947;--ink:#e9f0f5;--dim:#9fb0be;--live:#35d07f;--wait:#f2b04a;--rec:#ff4d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button,a.b{font:inherit;color:var(--ink);background:var(--rack);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+button[aria-pressed=true]{background:#e9f0f5;color:#0b1016;border-color:#e9f0f5}
+:focus-visible{outline:3px solid #6db8ff;outline-offset:2px}
+.n{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1500px;margin:auto;padding:10px 12px 32px}
+header{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:20px;margin:0;flex:1}
+#cd{color:var(--wait);font-weight:700;font-size:20px}
+#warn{background:#3b2a10;border:1px solid #7a5a22;border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+#stage{border:1px solid var(--line);background:#000;border-radius:6px;overflow:hidden}
+#mv{position:relative;aspect-ratio:16/9;max-height:68vh;width:100%;background:#000}
+#mv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mb{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--rack)}
+#mb b{font-size:18px}
+.st{font-size:13px;color:var(--wait);white-space:nowrap}.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:5px}
+.st.live{color:var(--live)}.st.err{color:var(--rec)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.row>span{font-size:14px;color:var(--dim)}
+#src{gap:6px;padding:0 12px 10px;margin:0;background:var(--rack)}
+#src button{min-height:44px;font-size:14px;padding:0 10px}
+#snd.on{background:var(--rec);border-color:var(--rec);color:#fff}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+.c{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;background:#05080b;overflow:hidden;position:relative}
+.c.cur{border-color:var(--rec);box-shadow:inset 0 0 0 1px var(--rec)}
+.h{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;padding:4px 7px;background:var(--rack);font-size:14px;line-height:1.35}
+.h b{flex:1 0 auto;white-space:nowrap}
+.v{position:relative;aspect-ratio:16/9;overflow:hidden;background:#05080b}
+.v .f{position:absolute;left:50%;top:50%;width:400px;height:225px;transform-origin:0 0}
+.v iframe{width:400px;height:225px;border:0;display:block}
+.hit{position:absolute;inset:0;z-index:2;background:none;border:0;border-radius:0;min-height:0;padding:0;width:100%;height:100%}
+.hit:focus-visible{outline-offset:-3px}
+.card{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:6px;font-size:13px;line-height:1.35;color:var(--dim);background:repeating-linear-gradient(0deg,#0d151d 0 3px,#0a1118 3px 6px)}
+.card strong{color:var(--ink);font-size:15px}
+.card a{color:#8ecbff;position:relative;z-index:3;padding:6px}
+#mv .card{font-size:16px;gap:8px}#mv .card strong{font-size:24px}
+#clk,.wall #nhk{display:none}
+#bar{display:none}
+.wall{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.wall.rot{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.wall #bar{display:flex;gap:10px;align-items:center;height:44px;flex:none;padding:0 4px 0 10px;font-size:14px;white-space:nowrap;overflow:hidden}
+.wall #bar span{flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.wall #wall{flex:1;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:0 3px 3px}
+.wall .c{min-height:0}.wall .v{aspect-ratio:auto;flex:1;min-height:0}
+.wall .h{font-size:12px;line-height:1.25;padding:1px 5px;overflow:hidden}.wall .h b{flex-basis:100%}.wall .st{font-size:11px}
+.wall .st::before{width:6px;height:6px;margin-inline-end:3px}
+.wall .card{font-size:11px;padding:2px;gap:0}.wall .card strong{font-size:12px}.wall .card a{padding:2px}
+.wall #clk{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--rack);font-size:11px;line-height:1.3;color:var(--dim);overflow:hidden}
+#clk b{font-size:clamp(14px,2.2vmax,30px);color:var(--ink)}#clk b+span+b{color:var(--wait)}
+body.lock{overflow:hidden}
+section h2{font-size:18px;margin:24px 0 6px}
+section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{padding-inline-start:20px}section a{color:#8ecbff}
+</style></head><body>
+<main>
+<header><h1>跨年監控牆</h1><span class="n" id="now"></span><span class="n" id="cd"></span></header>
+<p id="warn" hidden></p>
+<div id="stage"><div id="mv"><div id="mp"></div></div>
+<div id="mb"><b id="mn"></b><span id="ms" class="st"></span><span class="n" id="mt" style="font-size:14px;color:var(--dim);order:9;flex:1 0 100%"></span><span style="flex:1"></span><button id="snd" aria-pressed="false">開聲音</button><a class="b" id="mo" target="_blank" rel="noopener">原直播</a></div>
+<div class="row" id="src"></div></div>
+<div class="row"><button id="full">全牆 6×3</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
+<div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="17">全部 17</button></div>
+<div id="box"><div id="bar"><b>監控牆 17 路</b><span id="hint">全部靜音。點任一格放大到主螢幕</span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
+<section><h2>沒有列入牆面的場次</h2>
+<ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 沒有 YouTube 直播，NHK ONE 限日本境內，因此只提供時段狀態與官方連結。</li>
+<li>雲林斗六：縣府頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ/streams">雲林縣政府直播頁</a></li>
+<li>馬祖：馬祖日報頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCyb7VeR1yvYF0VKdaMG__Mw/streams">馬祖日報直播頁</a></li>
+<li>金門：媒體列為 LINE TV 播出，無 YouTube 單場連結。</li>
+<li>宜蘭羅東：媒體列為宜蘭新聞 YouTube，未查得單場連結。</li>
+<li>基隆、苗栗、南投、澎湖：YouTube 搜尋未查得今晚單場直播。</li></ul>
+<p>直播源於 2026/12/31 18:35 至 18:40 逐支在 YouTube 核對頻道、排定時間與嵌入權限。直播連結每年更換，隔年須重新查核。</p></section>
+</main>
+<script>
+{
+const T=(h,m)=>Date.parse(`2026-12-31T${h}:${m}:00+08:00`),NY=Date.parse('2027-01-01T00:00:00+08:00'),LOCK=T(23,55);
+// [影片ID, 頻道, 排定開播]
+const S=(id,ch,h,m)=>({id,ch,t:h===undefined?0:T(h,m)});
+const C=[
+{n:'台北101',s:[S('yEp1J9SnHts','民視新聞網',23,50),S('eU_FmspT3F4','台視新聞',23,50),S('nn5PwwEYSwI','東森新聞',23,50),S('s_I75h3MDQA','三立新聞網',23,55),S('z_fY1pj1VBw','象山即時影像')]},
+{n:'台北晚會',s:[S('CxXm4gmvFmE','臺北市政府',19,'00'),S('u50KS2eRr2M','中視新聞',19,'00'),S('ZEMGY882CTY','中時新聞網',19,'00')]},
+{n:'新北淡水',s:[S('TpoWVegk_-Q','東森新聞',19,'00'),S('FmJwDmItu2Y','三立新聞網',20,'00'),S('-6fN3CMpabQ','台視新聞',20,27)]},
+{n:'桃園',s:[S('zPhqwstPvJU','中視新聞',19,'00')]},
+{n:'大新竹',s:[S('0ha4RoP9cfY','新竹縣政府',19,'00'),S('qi_4frDdrHA','東森新聞',19,'00')]},
+{n:'台中水湳',s:[S('ARreFcj_WFk','三立新聞網',19,'00'),S('iewf2EtPVis','三立娛樂',19,'00')]},
+{n:'台中麗寶',s:[S('reytmFj6WWA','三立新聞網',21,'00'),S('vgK_QGh9uAI','三立娛樂',21,'00'),S('R8mwSzwsb8M','民視新聞網',23,50)]},
+{n:'彰化田中',s:[S('gPkW6v9b_Uk','東森新聞',18,55)]},
+{n:'雲林劍湖山',s:[S('PSFGwBnU3FQ','民視新聞網',23,50),S('8_zJ-HQsgU0','台視新聞',23,50),S('SJhgwMuP66M','三立新聞網',23,55)]},
+{n:'嘉義市',s:[S('K40ILwr9-yk','嘉義+1',18,'00')]},
+{n:'台南',s:[S('sKKEEsO1cRU','TVBS NEWS',18,'00')]},
+{n:'高雄夢時代',s:[S('QpAJGpK2OU0','壹電視',18,55)]},
+{n:'高雄義大',s:[S('RIeUDy29hOM','民視新聞網',23,50),S('nnx5s6DxuoE','台視新聞',23,50),S('I5q3weB3IA8','三立新聞網',23,55)]},
+{n:'屏東東港',s:[S('WySKTYsz5RQ','民視新聞網',17,30),S('ekDyQLcHpes','東港好鎮',17,30)]},
+{n:'台東',s:[S('tE_Ggfhwon0','臺東縣政府',17,30)]},
+{n:'花蓮',s:[S('nKZtpu-kq9U','東森新聞',19,'00')]},
+{n:'宜蘭市',s:[S('ZedaDD-tmMY','宜蘭市公所',19,'00')]}];
+const $=i=>document.getElementById(i),url=s=>'https://www.youtube.com/watch?v='+s.id,
+hm=t=>new Date(t).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,hour:'2-digit',minute:'2-digit'}),
+p2=x=>String(x).padStart(2,'0');
+let cur=0,want=8,wall=false,patrol=null,sound=false,blocked=false,ready=false,main=null,mainKey='',mainDead=false,mainAt=0,lockDone=false,touched=false;
+try{const w=+localStorage.nyeN;if([5,8,17].includes(w))want=w}catch(e){}
+// 台北101 煙火台開播前先播象山即時影像，23:50 自動切回
+C[0].k=Date.now()<T(23,50)?4:0;
+C.forEach((c,i)=>{c.i=i;c.k??=0;c.bad=new Set;c.live=false;c.p=null;c.dead=false});
+const src=c=>c.s[c.k];
+const time=c=>c.i===0&&c.k===4?'即時影像，煙火台 23:50 開播':hm(src(c).t)+' 開播';
+const short=c=>c.i===0&&c.k===4?'煙火 23:50':hm(src(c).t);
+function status(c){
+ const s=src(c);
+ if(c.dead&&!c.live)return['err','無法嵌入'];
+ if(c.live)return['live','LIVE'];
+ if(s.t>Date.now())return['','未開播'];
+ return['',c.p||c.i===cur&&main?'連線中':'應已開播'];
+}
+$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>NHK 無公開直播</strong><span>第四台 NHK World Premium</span><span><a href="https://nhkworldpremium.com/en/" target="_blank" rel="noopener">節目表</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">官網曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
+C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');
+ e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(wall)setWall(false);select(c.i);scrollTo({top:0})}});
+const fit=e=>{const w=e.clientWidth,h=e.clientHeight,k=Math.min(w/400,h/225);e.firstElementChild.style.transform=`scale(${k}) translate(-50%,-50%)`};
+const ro=new ResizeObserver(a=>a.forEach(x=>fit(x.target)));C.forEach(c=>ro.observe(c.el.querySelector('.v')));
+const kill=c=>{try{c.p?.destroy()}catch(e){}c.p=null;c.f.textContent='';c.live=false};
+function nextSrc(c){c.bad.add(c.k);const j=c.s.findIndex((s,i)=>!c.bad.has(i));if(j<0)return false;c.k=j;return true}
+function boot(c){
+ kill(c);c.dead=false;c.at=Date.now();
+ const d=document.createElement('div');c.f.append(d);
+ const my=c.p=new YT.Player(d,{width:400,height:225,videoId:src(c).id,
+  playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,fs:0,origin:location.origin},
+  events:{onReady:e=>{e.target.mute();e.target.playVideo();e.target.getIframe().tabIndex=-1},
+   onError:()=>{if(c.p!==my)return;const more=nextSrc(c);kill(c);if(!more)c.dead=true;if(c.i===cur)loadMain();sync()}}});
+}
+function pick(){
+ if(blocked||!ready)return new Set;
+ const past=c=>src(c).t<=Date.now()?0:1;
+ const o=[...C].sort((a,b)=>past(a)-past(b)||src(a).t-src(b).t||a.i-b.i).filter(c=>!c.dead);
+ const list=wall?o:o.filter(c=>c.i!==cur);
+ return new Set(list.slice(0,wall?want:want-1));
+}
+function sync(){
+ const on=pick();
+ C.forEach(c=>{if(on.has(c)){if(!c.p)boot(c)}else if(c.p)kill(c)});
+ paint();
+}
+function setCard(c){
+ let h='';
+ if(!c.p){
+  if(blocked||c.dead)h=`<strong>${short(c)}</strong><span>${src(c).ch}</span><a href="${url(src(c))}" target="_blank" rel="noopener">開啟原直播</a>`;
+  else if(!wall&&c.i===cur)h='<strong>主螢幕播放中</strong>';
+  else h=`<strong>待機</strong><span>${src(c).ch}</span><span>點此放大</span>`;
+ }
+ if(c.ch!==h){c.ch=h;c.card.innerHTML=h}
+ c.card.style.display=h?'':'none';
+ c.el.querySelector('.hit').style.display=(blocked||c.dead)?'none':'';
+}
+const isLive=p=>{try{return p.getPlayerState()===1&&p.getDuration()>0}catch(e){return false}};
+function paint(){
+ C.forEach(c=>{
+  if(c.p)c.live=isLive(c.p);
+  else if(!wall&&c.i===cur&&main&&!mainDead)c.live=isLive(main);
+  const [k,t]=status(c);c.st.className='st '+k;c.st.textContent=t;c.tm.textContent=short(c);
+  c.el.classList.toggle('cur',!wall&&c.i===cur);setCard(c)});
+ const c=C[cur],[k,t]=status(c);
+ $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`;$('mo').href=url(src(c));
+ $('snd').textContent=sound?'關聲音':'開聲音';$('snd').className=sound?'on':'';$('snd').setAttribute('aria-pressed',sound);
+ $('pat').setAttribute('aria-pressed',!!patrol);$('pat').textContent=patrol&&Date.now()>=LOCK?'巡邏：已鎖定101':'巡邏 10 秒';
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===want));
+ $('k3').textContent=blocked?'點格內連結開原直播':C.filter(c=>c.p).length+' 路播放，全靜音';
+}
+function chips(){const c=C[cur];$('src').innerHTML=c.s.length<2?'':c.s.map((s,i)=>`<button data-k="${i}" aria-pressed="${i===c.k}">${s.ch}</button>`).join('');$('src').hidden=c.s.length<2}
+function mainCard(){
+ const c=C[cur];mainDead=true;try{main?.destroy()}catch(e){}main=null;mainKey='';
+ $('mv').innerHTML=`<div class="card"><strong>${c.n}</strong><span>${time(c)}，${src(c).ch}</span><a class="b" style="color:var(--ink);padding:0 18px" href="${url(src(c))}" target="_blank" rel="noopener">在 YouTube 開啟原直播</a></div>`;
+}
+function loadMain(){
+ chips();
+ if(wall)return;
+ if(blocked||C[cur].dead)return mainCard();
+ if(!ready)return;
+ const id=src(C[cur]).id;if(mainKey===id&&main)return;
+ mainAt=Date.now();mainDead=false;
+ if(main?.loadVideoById){mainKey=id;main.loadVideoById(id);sound?main.unMute():main.mute();return}
+ if(main)try{main.destroy()}catch(e){}
+ $('mv').innerHTML='<div id="mp"></div>';mainKey=id;
+ main=new YT.Player('mp',{videoId:id,playerVars:{autoplay:1,mute:1,controls:1,playsinline:1,rel:0,fs:0,origin:location.origin},
+  events:{onReady:e=>{const now=src(C[cur]).id;if(now!==id){mainKey=now;e.target.loadVideoById(now)}sound?e.target.unMute():e.target.mute();e.target.playVideo()},
+   onError:()=>{const c=C[cur];if(nextSrc(c)){mainKey='';loadMain()}else{c.dead=true;mainCard()}sync()}}});
+}
+function select(i){cur=i;loadMain();sync()}
+function setSound(v){sound=v;try{if(v){main.unMute();main.setVolume(100);main.playVideo()}else main.mute()}catch(e){}paint()}
+function stopPatrol(){clearInterval(patrol);patrol=null}
+function step(){if(Date.now()>=LOCK){if(cur!==0)select(0);return}select((cur+1)%C.length)}
+function rot(){$('box').classList.toggle('rot',wall&&innerHeight>innerWidth)}
+function setWall(v){
+ wall=v;$('box').classList.toggle('wall',v);document.body.classList.toggle('lock',v);rot();
+ if(v){stopPatrol();sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:17;$('hint').textContent=blocked?'點格內連結開啟原直播':want===5?'省流量模式，只播 5 路':'全部靜音。點任一格放大到主螢幕，卡頓請改省流量';$('exit').focus({preventScroll:true})}
+ else{try{const w=+localStorage.nyeN;want=[5,8,17].includes(w)?w:8}catch(e){want=8}loadMain()}
+ sync();
+}
+function block(){
+ if(blocked||ready&&C.some(c=>c.live))return;blocked=true;C.forEach(kill);
+ $('warn').hidden=false;$('warn').textContent='此環境不允許載入 YouTube 播放器，已改為連結模式：點任一格開啟原直播。放到一般網址（https）開啟即可同牆播放。';
+ $('snd').hidden=$('modes').hidden=$('pat').hidden=true;
+ $('hint').textContent='點格內連結開啟原直播';mainCard();sync();
+}
+$('full').onclick=()=>setWall(true);$('exit').onclick=()=>setWall(false);
+$('home').onclick=()=>{touched=true;stopPatrol();select(0)};
+$('snd').onclick=()=>setSound(!sound);
+$('pat').onclick=()=>{if(patrol)stopPatrol();else{patrol=setInterval(step,10000);step()}paint()};
+$('modes').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;want=n;try{localStorage.nyeN=n}catch(x){}sync()};
+$('src').onclick=e=>{const k=e.target.dataset.k;if(k===undefined)return;const c=C[cur];c.k=+k;c.bad.clear();c.dead=false;c.pin=true;kill(c);loadMain();sync()};
+addEventListener('resize',rot);addEventListener('keydown',e=>{if(e.key==='Escape'&&wall)setWall(false)});
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI))block()});
+setInterval(()=>{
+ const n=Date.now(),t=new Date(n).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}),d=Math.max(0,Math.ceil((NY-n)/1000)),
+ x=d?`${p2(d/3600|0)}:${p2((d/60|0)%60)}:${p2(d%60)}`:'2027';
+ $('now').textContent=$('k1').textContent=t;$('cd').textContent=d?'倒數 '+x:'2027 新年快樂';$('k2').textContent=x;
+ const q=n<T(18,20)?['','未開播']:n>=T(22,45)?['','已結束']:n>=T(19,55)&&n<T(20,'00')?['','新聞中斷']:['live','播出中'];$('nst').className='st '+q[0];$('nst').textContent=q[1];
+ const a=C[0];if(a.k===4&&!a.pin&&!a.auto&&n>=T(23,50)){a.auto=true;a.k=0;if(a.p)kill(a);if(cur===0)loadMain();sync()}
+ if(patrol&&!lockDone&&n>=LOCK){lockDone=true;select(0)}
+ // 過了排定時間仍未出現現場訊號：每 90 秒重連一次
+ if(ready&&!blocked)C.forEach(c=>{
+  if(c.p&&!c.live&&src(c).t<n&&n-c.at>90000)boot(c);
+  if(c.i===cur&&!wall&&main&&!c.live&&src(c).t<n&&n-mainAt>90000){let s;try{s=main.getPlayerState()}catch(e){}if(s!==2){mainKey='';loadMain()}}});
+ paint();
+},1000);
+let last=0;setInterval(()=>{const m=Date.now()/60000|0;if(m!==last){last=m;sync()}},5000);
+window.onYouTubeIframeAPIReady=()=>{if(blocked)return;ready=true;loadMain();sync()};
+if(!location.protocol.startsWith('http'))block();
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=block;document.head.append(s);setTimeout(()=>{if(!ready)block()},12000)}
+chips();paint();
+}
+</script></body></html>
