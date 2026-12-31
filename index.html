@@ -45,6 +45,10 @@ h1{font-size:20px;margin:0;flex:1}
 .card strong{color:var(--ink);font-size:15px}
 .card a{color:#8ecbff;position:relative;z-index:3;padding:6px}
 #mv .card{font-size:16px;gap:8px}#mv .card strong{font-size:24px}
+.a{position:absolute;right:6px;bottom:6px;z-index:3;width:44px;height:44px;min-height:0;padding:0;background:#0b1016cc;border-color:#ffffff40}
+.a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a .w{display:none}.a[aria-pressed=true]{background:var(--rec);border-color:var(--rec);color:#fff}.a[aria-pressed=true] .w{display:inline}.a[aria-pressed=true] .x{display:none}
+.wall .a{width:40px;height:36px;right:3px;bottom:3px}.c.ear{border-color:var(--rec);box-shadow:0 0 0 1px var(--rec)}
 #clk{display:none}
 #bar{display:none}
 .wall{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column}
@@ -70,7 +74,7 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <div class="row" id="src"></div></div>
 <div class="row"><button id="full">全牆 6×3</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
 <div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="15">全部 15</button></div>
-<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint">全部靜音。點任一格放大到主螢幕</span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
+<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint"></span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
 <section><h2>無法同牆播放的場次</h2>
 <ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 未提供 YouTube 直播。NHK ONE 綜合台直播限日本境內且不能嵌入；台灣可看有線電視的 <a target="_blank" rel="noopener" href="https://nhkworldpremium.com/en/">NHK World Premium</a>，元旦 06:20 重播。</li>
 <li>雲林斗六：縣府頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ/streams">雲林縣政府直播頁</a></li>
@@ -104,7 +108,7 @@ const C=[
 const $=i=>document.getElementById(i),url=s=>'https://www.youtube.com/watch?v='+s.id,
 hm=t=>new Date(t).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,hour:'2-digit',minute:'2-digit'}),
 p2=x=>String(x).padStart(2,'0');
-let cur=0,want=8,wall=false,patrol=null,sound=false,blocked=false,ready=false,main=null,mainKey='',mainDead=false,mainAt=0,lockDone=false,touched=false;
+let cur=0,want=8,wall=false,patrol=null,sound=false,ear=null,blocked=false,ready=false,main=null,mainKey='',mainDead=false,mainAt=0,lockDone=false,touched=false;
 try{const w=+localStorage.nyeN;if([5,8,15].includes(w))want=w}catch(e){}
 // 台北101 煙火台開播前先播象山即時影像，23:50 自動切回
 C[0].k=Date.now()<T(23,50)?4:0;
@@ -119,9 +123,18 @@ function status(c){
  if(s.t>Date.now())return['','未開播'];
  return['',c.p||c.i===cur&&main?'連線中':'應已開播'];
 }
-$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
+$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button><button class="a" aria-pressed="false" aria-label="${c.n}聲音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
 C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');
- e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(wall)setWall(false);select(c.i);scrollTo({top:0})}});
+ e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(ear){mu(ear);ear=null;sound=true}if(wall)setWall(false);select(c.i);scrollTo({top:0})};
+ c.ab=e.querySelector('.a');c.ab.onclick=()=>hear(c)});
+const mu=c=>{try{c.p?.mute()}catch(e){}},un=p=>{try{p.unMute();p.setVolume(100);p.playVideo()}catch(e){}};
+// 全站同時只允許一個音源：ear 為出聲的小螢幕，sound 為主螢幕
+function hear(c){
+ const off=ear===c;if(ear)mu(ear);ear=null;
+ if(!off){if(sound)setSound(false);ear=c;un(c.p)}
+ tip();paint();
+}
+const tip=t=>$('hint').textContent=t||(blocked?'點格內連結開啟原直播':ear?`目前聲音：${ear.n}。再按喇叭關閉，點畫面放大`:'點喇叭選一路聲音，點畫面放大'+(want===5?'（省流量，只播 5 路）':''));
 const fit=e=>{const w=e.clientWidth,h=e.clientHeight,k=Math.min(w/400,h/225);e.firstElementChild.style.transform=`scale(${k}) translate(-50%,-50%)`};
 const ro=new ResizeObserver(a=>a.forEach(x=>fit(x.target)));C.forEach(c=>ro.observe(c.el.querySelector('.v')));
 const kill=c=>{try{c.p?.destroy()}catch(e){}c.p=null;c.f.textContent='';c.live=false};
@@ -131,19 +144,19 @@ function boot(c){
  const d=document.createElement('div');c.f.append(d);
  const my=c.p=new YT.Player(d,{width:400,height:225,videoId:src(c).id,
   playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,fs:0,origin:location.origin},
-  events:{onReady:e=>{e.target.mute();e.target.playVideo();e.target.getIframe().tabIndex=-1},
-   onError:()=>{if(c.p!==my)return;const more=nextSrc(c);kill(c);if(!more)c.dead=true;if(c.i===cur)loadMain();sync()}}});
+  events:{onReady:e=>{e.target.mute();e.target.playVideo();if(ear===c)un(e.target);e.target.getIframe().tabIndex=-1},
+   onError:()=>{if(c.p!==my)return;const more=nextSrc(c);kill(c);if(!more){c.dead=true;if(ear===c){ear=null;tip()}}if(c.i===cur)loadMain();sync()}}});
 }
 function pick(){
  if(blocked||!ready)return new Set;
  const past=c=>src(c).t<=Date.now()?0:1;
- const o=[...C].sort((a,b)=>past(a)-past(b)||src(a).t-src(b).t||a.i-b.i).filter(c=>!c.dead);
+ const o=[...C].sort((a,b)=>(b===ear)-(a===ear)||past(a)-past(b)||src(a).t-src(b).t||a.i-b.i).filter(c=>!c.dead);
  const list=wall?o:o.filter(c=>c.i!==cur);
  return new Set(list.slice(0,wall?want:want-1));
 }
 function sync(){
  const on=pick();
- C.forEach(c=>{if(on.has(c)){if(!c.p)boot(c)}else if(c.p)kill(c)});
+ C.forEach(c=>{if(on.has(c)){if(!c.p)boot(c)}else{if(ear===c)ear=null;if(c.p)kill(c)}});
  paint();
 }
 function setCard(c){
@@ -163,13 +176,13 @@ function paint(){
   if(c.p)c.live=isLive(c.p);
   else if(!wall&&c.i===cur&&main&&!mainDead)c.live=isLive(main);
   const [k,t]=status(c);c.st.className='st '+k;c.st.textContent=t;c.tm.textContent=short(c);
-  c.el.classList.toggle('cur',!wall&&c.i===cur);setCard(c)});
+  c.el.classList.toggle('cur',!wall&&c.i===cur);c.el.classList.toggle('ear',ear===c);c.ab.hidden=!c.p;c.ab.setAttribute('aria-pressed',ear===c);setCard(c)});
  const c=C[cur],[k,t]=status(c);
  $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`;$('mo').href=url(src(c));
  $('snd').textContent=sound?'關聲音':'開聲音';$('snd').className=sound?'on':'';$('snd').setAttribute('aria-pressed',sound);
  $('pat').setAttribute('aria-pressed',!!patrol);$('pat').textContent=patrol&&Date.now()>=LOCK?'巡邏：已鎖定101':'巡邏 10 秒';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===want));
- $('k3').textContent=blocked?'點格內連結開原直播':C.filter(c=>c.p).length+' 路播放，全靜音';
+ $('k3').textContent=blocked?'點格內連結開原直播':C.filter(c=>c.p).length+' 路播放，'+(ear?'聲音 '+ear.n:'全靜音');
 }
 function chips(){const c=C[cur];$('src').innerHTML=c.s.length<2?'':c.s.map((s,i)=>`<button data-k="${i}" aria-pressed="${i===c.k}">${s.ch}</button>`).join('');$('src').hidden=c.s.length<2}
 function mainCard(){
@@ -190,14 +203,14 @@ function loadMain(){
   events:{onReady:e=>{const now=src(C[cur]).id;if(now!==id){mainKey=now;e.target.loadVideoById(now)}sound?e.target.unMute():e.target.mute();e.target.playVideo()},
    onError:()=>{const c=C[cur];if(nextSrc(c)){mainKey='';loadMain()}else{c.dead=true;mainCard()}sync()}}});
 }
-function select(i){cur=i;loadMain();sync()}
-function setSound(v){sound=v;try{if(v){main.unMute();main.setVolume(100);main.playVideo()}else main.mute()}catch(e){}paint()}
+function select(i){if(ear===C[i]&&!wall){mu(ear);ear=null;sound=true}cur=i;loadMain();sync()}
+function setSound(v){if(v&&ear){mu(ear);ear=null}sound=v;try{if(v){main.unMute();main.setVolume(100);main.playVideo()}else main.mute()}catch(e){}paint()}
 function stopPatrol(){clearInterval(patrol);patrol=null}
 function step(){if(Date.now()>=LOCK){if(cur!==0)select(0);return}select((cur+1)%C.length)}
 function rot(){$('box').classList.toggle('rot',wall&&innerHeight>innerWidth)}
 function setWall(v){
  wall=v;$('box').classList.toggle('wall',v);document.body.classList.toggle('lock',v);rot();
- if(v){stopPatrol();sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:15;$('hint').textContent=blocked?'點格內連結開啟原直播':want===5?'省流量模式，只播 5 路':'全部靜音。點任一格放大到主螢幕，卡頓請改省流量';$('exit').focus({preventScroll:true})}
+ if(v){stopPatrol();if(sound)ear=C[cur];sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:15;tip();$('exit').focus({preventScroll:true})}
  else{try{const w=+localStorage.nyeN;want=[5,8,15].includes(w)?w:8}catch(e){want=8}loadMain()}
  sync();
 }
@@ -221,6 +234,7 @@ setInterval(()=>{
  $('now').textContent=$('k1').textContent=t;$('cd').textContent=d?'倒數 '+x:'2027 新年快樂';$('k2').textContent=x;
  const q=n<T(18,20)?['','未開播']:n>=T(22,45)?['','已結束']:n>=T(19,55)&&n<T(20,'00')?['','新聞中斷']:['live','播出中'];$('nst').className='st '+q[0];$('nst').textContent=q[1];
  const a=C[0];if(a.k===4&&!a.pin&&!a.auto&&n>=T(23,50)){a.auto=true;a.k=0;if(a.p)kill(a);if(cur===0)loadMain();sync()}
+ if(ear?.p){let s;try{s=ear.p.getPlayerState()}catch(e){}if(s===2){const c=ear;ear=null;mu(c);try{c.p.playVideo()}catch(e){}tip('瀏覽器擋下此格聲音，請再按一次喇叭，或放大後按「開聲音」')}}
  if(patrol&&!lockDone&&n>=LOCK){lockDone=true;select(0)}
  // 過了排定時間仍未出現現場訊號：每 90 秒重連一次
  if(ready&&!blocked)C.forEach(c=>{
