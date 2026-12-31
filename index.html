@@ -49,7 +49,12 @@ h1{font-size:20px;margin:0;flex:1}
 .a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .a .w{display:none}.a[aria-pressed=true]{background:var(--rec);border-color:var(--rec);color:#fff}.a[aria-pressed=true] .w{display:inline}.a[aria-pressed=true] .x{display:none}
 .wall .a{width:40px;height:36px;right:3px;bottom:3px}.c.ear{border-color:var(--rec);box-shadow:0 0 0 1px var(--rec)}
-.wall #nhk{display:none}
+.p{flex:1;padding:4px 7px;background:var(--rack);font-size:14px;line-height:1.35;border-top:1px solid var(--line)}.p b{color:#fff}.p span{color:var(--dim)}
+.wall:not(.l8) #nhk{display:none}
+.off{position:absolute!important;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#bar button{padding:0 10px;font-size:14px}
+#pg{order:9;flex:1 0 100%;font-size:16px}#pg span{color:var(--dim);font-size:14px}
+#sch{background:var(--rack);padding:0 12px}#sch summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px}#sch ol{list-style:none;margin:0;padding:0 0 12px;columns:2 200px;font-size:15px}#sch li{color:var(--dim);break-inside:avoid;padding:2px 0}#sch li.on{color:#fff;font-weight:700}
 #bar{display:none}
 .wall{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column}
 .wall.rot{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
@@ -57,7 +62,7 @@ h1{font-size:20px;margin:0;flex:1}
 .wall #bar span{flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
 .wall #wall{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:0 3px 3px}
 .wall .c{min-height:0}.wall .v{aspect-ratio:auto;flex:1;min-height:0}
-.wall .h{font-size:12px;line-height:1.25;padding:1px 5px;overflow:hidden}.wall .h b{flex-basis:100%}.wall .st{font-size:11px}
+.wall .h{font-size:12px;line-height:1.25;padding:1px 5px;overflow:hidden}.wall .h{flex-wrap:nowrap}.wall .h b{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.wall .h span{flex:none}.wall .p{flex:none;font-size:12px;line-height:1.3;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wall.l8 #wall{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.wall.l8 .p{font-size:13px}.wall .st{font-size:11px}
 .wall .st::before{width:6px;height:6px;margin-inline-end:3px}
 .wall .card{font-size:11px;padding:2px;gap:0}.wall .card strong{font-size:12px}.wall .card a{padding:2px}
 .wall #bar .n{flex:none;overflow:visible;color:var(--ink)}.wall #bar #k2{color:var(--wait);font-weight:700;font-size:18px}
@@ -69,11 +74,11 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <header><h1>跨年監控牆</h1><span class="n" id="now"></span><span class="n" id="cd"></span></header>
 <p id="warn" hidden></p>
 <div id="stage"><div id="mv"><div id="mp"></div></div>
-<div id="mb"><b id="mn"></b><span id="ms" class="st"></span><span class="n" id="mt" style="font-size:14px;color:var(--dim);order:9;flex:1 0 100%"></span><span style="flex:1"></span><button id="snd" aria-pressed="false">開聲音</button><a class="b" id="mo" target="_blank" rel="noopener">原直播</a></div>
-<div class="row" id="src"></div></div>
-<div class="row"><button id="full">全牆 3×5</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
+<div id="mb"><b id="mn"></b><span id="ms" class="st"></span><span class="n" id="mt" style="font-size:14px;color:var(--dim);order:9;flex:1 0 100%"></span><span style="flex:1"></span><span id="pg"></span><button id="snd" aria-pressed="false">開聲音</button><a class="b" id="mo" target="_blank" rel="noopener">原直播</a></div>
+<div class="row" id="src"></div><details id="sch"><summary>今晚節目表</summary><ol></ol></details></div>
+<div class="row"><button id="full">全牆 3×5</button><button id="half">分頁 4×2</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button><button id="rk" aria-pressed="true">依觀看人數排序</button></div>
 <div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="15">全部 15</button></div>
-<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint"></span><span class="n" id="k1"></span><span class="n" id="k2"></span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
+<div id="box"><div id="bar"><button id="b15" aria-pressed="false">3×5</button><button id="b8" aria-pressed="false">4×2</button><button id="p1" aria-pressed="false">第1頁</button><button id="p2" aria-pressed="false">第2頁</button><span id="hint"></span><span class="n" id="k1"></span><span class="n" id="k2"></span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
 <section><h2>無法同牆播放的場次</h2>
 <ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 未提供 YouTube 直播。NHK ONE 綜合台直播限日本境內且不能嵌入；台灣可看有線電視的 <a target="_blank" rel="noopener" href="https://nhkworldpremium.com/en/">NHK World Premium</a>，元旦 06:20 重播。</li>
 <li>雲林斗六：縣府頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ/streams">雲林縣政府直播頁</a></li>
@@ -81,6 +86,7 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <li>金門：媒體列為 LINE TV 播出，無 YouTube 單場連結。</li>
 <li>宜蘭羅東：媒體列為宜蘭新聞 YouTube，未查得單場連結。</li>
 <li>基隆、苗栗、南投、澎湖：YouTube 搜尋未查得今晚單場直播。</li></ul>
+<p>目前表演者依主辦與媒體公布的節目表顯示，實際出場可能提前或延後。標「推估」者為主辦只公布順序。觀看人數為各場目前顯示來源的 YouTube 同時觀看數，約每 2 分鐘更新，元旦 01:05 停止。</p>
 <p>直播源於 2026/12/31 18:35 至 18:40 逐支在 YouTube 核對頻道、排定時間與嵌入權限。直播連結每年更換，隔年須重新查核。</p></section>
 </main>
 <script>
@@ -115,6 +121,51 @@ C.forEach((c,i)=>{c.i=i;c.k??=0;c.bad=new Set;c.live=false;c.p=null;c.dead=false
 const src=c=>c.s[c.k];
 const time=c=>c.i===0&&c.k===4?'即時影像，煙火台 23:50 開播':hm(src(c).t)+' 開播';
 const short=c=>c.i===0&&c.k===4?'煙火 23:50':hm(src(c).t);
+
+// 節目表：時間|表演者；24xx 為元旦凌晨。est 為主辦只公布順序、以時段推估；cast 為未公布順序
+const tb=(s,est)=>({est,l:s.split(';').map(x=>{const[t,n]=x.split('|');return{t:T0+(+t.slice(0,2)*60+ +t.slice(2))*6e4,h:(+t.slice(0,2)%24+'').padStart(2,'0')+':'+t.slice(2),n}})});
+const T0=Date.parse('2026-12-31T00:00:00+08:00');
+const PR={
+'台北晚會':tb('1900|八三夭;1940|5566;2005|主持人;2010|THE phoenix;2015|Gummy B;2045|孫盛希;2110|小龍女;2120|麋先生;2200|FRESUKI;2210|戴愛玲;2235|YENA;2315|A-Lin;2345|倒數與101煙火;2406|盧廣仲;2500|節目結束'),
+'新北淡水':tb('1730|YOYO家族;1800|紙風車劇團;1910|八角塔男聲合唱團×Fubon Angels;1940|江美琪;2010|貴賓祝福;2027|1314跨河煙火;2045|范逸臣;2115|節目結束'),
+'桃園':tb('1900|高爾宣OSN;1920|蕭景鴻;1940|玖壹壹;2010|蕭煌奇;2040|U:NUS;2110|鳳小岳＆壓克力柿子;2140|楊乃文;2210|蘇慧倫;2240|安心亞;2300|八三夭;2355|倒數;2405|GX 鼓鼓＆蕭秉治;2430|節目結束'),
+'大新竹':tb('1900|香蕉哥哥;1930|L!ght Girls;2000|主持開場;2003|黃宇寒;2020|呂士軒;2050|郭家瑋;2120|王齊麟;2150|鼓鼓呂思緯;2220|南珉貞;2250|陳華;2320|蕭煌奇;2350|致詞倒數;2400|300秒煙火;2405|Ozone;2430|節目結束'),
+'台中水湳':tb('1800|DJ Double K;1900|理想混蛋;1940|蔡亞露;1955|TRASH;2025|公館青少年;2050|icyball冰球樂團;2120|陳忻玥;2135|大嘻哈 俞丞/CED/tiana;2150|粗大Band;2210|ARKis;2230|孫淑媚;2250|GENBLUE幻藍小熊;2315|周湯豪;2350|倒數與煙火;2405|美秀集團;2440|大嘻哈 寶寶熊/VEWS;2500|節目結束'),
+'屏東東港':tb('1730|在地10團;1900|主持;1905|開幕煙火;1915|羅時豐;1940|羊米人;2015|即將成真火舞團;2045|無人機展演;2100|後山霓虹;2125|山咩二重奏;2140|鎮長致詞;2155|法克遊;2225|賴銘偉;2250|黃美珍;2315|熊仔;2340|主持與致詞;2400|360秒煙火;2406|節目結束'),
+'台東':tb('1730|徐佳瑩;1820|換場;1840|彭佳慧;1930|換場;1950|滅火器;2040|換場;2100|蔡健雅;2140|換場;2200|韋禮安;2250|換場;2310|告五人;2355|倒數;2400|600秒煙火;2410|圭賢;2440|SAYA張惠春;2515|節目結束'),
+'花蓮':tb('1900|ELL&s;1915|沒有才能;1935|洪佩瑜;2000|BARDI;2010|YAPPY;2025|阿卡西檔案局;2100|馬傑森;2110|阿布絲;2140|康士坦的變化球;2210|巫啟賢;2300|溫流ONEW;2350|倒數與煙火;2405|5566;2430|節目結束'),
+'嘉義市':tb('1800|安吉、ACE;1900|BK&Vigoz、Saturnday;2000|心動家族、禾羽、黃霆睿;2100|胡恂舞、白安;2200|張文綺、羅時豐、香蕉哥哥;2300|梁文音、9m88;2400|倒數;2405|U:NUS;2430|節目結束',1),
+'台南':tb('1800|幻影舞團、OA-IDS KIDS;1900|NEORA、POP-CORN、Dena;2000|陳華、ARKis、小宇;2100|康康、曾瑋中;2200|艾怡良、大支、Saturnday、源少年;2300|申原昊、邱鋒澤、頌樂;2400|倒數與煙火;2405|玖壹壹;2430|節目結束',1),
+'高雄夢時代':tb('1855|OPEN家族、孫淑媚、Ozone;2000|HUR+、許富凱、Wing Stars;2100|畢書盡、閻奕格;2200|宇宙人、FLOW;2300|TRASH、FLOW×TRASH;2400|倒數與煙火;2405|彭佳慧;2500|節目結束',1),
+'台中麗寶':tb('2100|Breaking Bad Crew、F.F.O、帕拉斯;2200|理想混蛋、冰球樂團;2300|Karencici、孫淑媚;2400|300秒煙火;2405|公館青少年、怕胖團;2500|節目結束',1),
+'彰化田中':{cast:'羅時豐、陳芳語、吳汶芳、吳勇濱、申力安、林琇琪、鄺澤東、吳秉辰、HOt SHOCk、你阿伯、U&I'},
+'宜蘭市':{cast:'魏如萱、丁噹、李雅英、派偉俊、李英宏、魏嘉瑩、許含光、陳泳希、VERA、Ni!KA、babyMINT、BCRUSH、子樸VENK、徐靖、悠悠UU'}};
+function act(c){
+ if(c.i===0)return c.k===4?{a:'象山遠眺101',b:'23:50 切換煙火直播'}:Date.now()<NY?{a:'101煙火 00:00 施放',b:'360 秒'}:Date.now()<NY+36e4?{a:'101煙火施放中',b:''}:{a:'101煙火結束',b:''};
+ const p=PR[c.n];if(p.cast)return{a:'主辦未公布出場順序',b:'',no:1};
+ const n=Date.now(),i=p.l.findLastIndex(x=>x.t<=n),x=p.l[i],y=p.l[i+1];
+ return{a:x?x.n:'尚未開始',b:y?y.h+' '+y.n:'',est:p.est&&x&&!/倒數|煙火|結束/.test(x.n)&&x.t<NY,i};
+}
+const E=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const line=c=>{const a=act(c);return a.no?`<span>${a.a}</span>`:`${a.est?'<span>推估 </span>':''}<b>${E(a.a)}</b>${a.b?` <span>接 ${E(a.b)}</span>`:''}`};
+let V={},Vt=0,rank=true,R=C.map(c=>c.i),lay=15,page=0;
+const vw=c=>V[src(c).id],fm=n=>n>=1e4?(n/1e4).toFixed(1)+'萬':n.toLocaleString();
+// 依目前顯示來源的同時觀看人數排序；取兩位有效數字，相近時維持原順序避免跳動
+function sortR(){
+ if(!rank||!Vt||Date.now()-Vt>9e5)R=C.map(c=>c.i);
+ else{const g=c=>+(vw(c)??0).toPrecision(2),up=c=>src(c).t<=Date.now()?0:1,o=R.slice();
+  R=[...C].sort((a,b)=>up(a)-up(b)||g(b)-g(a)||o.indexOf(a.i)-o.indexOf(b.i)).map(c=>c.i)}
+ place();
+}
+const onPage=c=>!wall||lay===15||(R.indexOf(c.i)/8|0)===page;
+function place(){C.forEach(c=>{c.el.style.order=R.indexOf(c.i);c.el.classList.toggle('off',!onPage(c))});$('nhk').style.order=99;$('nhk').classList.toggle('off',wall&&lay===8&&page===0)}
+async function pull(){
+ if(blocked)return;
+ const get=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()};let d;
+ try{d=await get('https://raw.githubusercontent.com/XaiverC/nye-wall/data/counts.json?t='+(Date.now()/6e4|0))}catch(e){}
+ if(!d||Date.now()-d.t>3e5)try{d=await get('https://api.github.com/repos/XaiverC/nye-wall/contents/counts.json?ref=data',{headers:{Accept:'application/vnd.github.raw'}})}catch(e){}
+ if(d&&d.t>Vt){V=d.v;Vt=d.t;sortR();sync()}
+}
 function status(c){
  const s=src(c);
  if(c.dead&&!c.live)return['err','無法嵌入'];
@@ -122,8 +173,8 @@ function status(c){
  if(s.t>Date.now())return['','未開播'];
  return['',c.p||c.i===cur&&main?'連線中':'應已開播'];
 }
-$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button><button class="a" aria-pressed="false" aria-label="${c.n}聲音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div>';
-C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');
+$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button><button class="a" aria-pressed="false" aria-label="${c.n}聲音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div><div class="p"></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div><div class="p"><span>曲順見官網</span></div></div>';
+C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');c.pf=e.querySelector('.p');
  e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(ear){mu(ear);ear=null;sound=true}if(wall)setWall(false);select(c.i);scrollTo({top:0})};
  c.ab=e.querySelector('.a');c.ab.onclick=()=>hear(c)});
 const mu=c=>{try{c.p?.mute()}catch(e){}},un=p=>{try{p.unMute();p.setVolume(100);p.playVideo()}catch(e){}};
@@ -133,7 +184,7 @@ function hear(c){
  if(!off){if(sound)setSound(false);ear=c;un(c.p)}
  tip();paint();
 }
-const tip=t=>$('hint').textContent=t||(blocked?'點格內連結開啟原直播':ear?`目前聲音：${ear.n}，再按喇叭關閉`:'點喇叭選聲音，點畫面放大'+(want===5?'（省流量，只播 5 路）':''));
+const tip=t=>$('hint').textContent=t||(blocked?'點格內連結開啟原直播':ear?`目前聲音：${ear.n}，再按喇叭關閉`:'點喇叭選聲音，點畫面放大'+(want===5?'（省流量 5 路）':''));
 const fit=e=>{const w=e.clientWidth,h=e.clientHeight,k=Math.min(w/400,h/225);e.firstElementChild.style.transform=`scale(${k}) translate(-50%,-50%)`};
 const ro=new ResizeObserver(a=>a.forEach(x=>fit(x.target)));C.forEach(c=>ro.observe(c.el.querySelector('.v')));
 const kill=c=>{try{c.p?.destroy()}catch(e){}c.p=null;c.f.textContent='';c.live=false};
@@ -149,7 +200,7 @@ function boot(c){
 function pick(){
  if(blocked||!ready)return new Set;
  const past=c=>src(c).t<=Date.now()?0:1;
- const o=[...C].sort((a,b)=>(b===ear)-(a===ear)||past(a)-past(b)||src(a).t-src(b).t||a.i-b.i).filter(c=>!c.dead);
+ const o=[...C].sort((a,b)=>(b===ear)-(a===ear)||past(a)-past(b)||R.indexOf(a.i)-R.indexOf(b.i)).filter(c=>!c.dead&&(onPage(c)||c===ear));
  const list=wall?o:o.filter(c=>c.i!==cur);
  return new Set(list.slice(0,wall?want:want-1));
 }
@@ -174,13 +225,20 @@ function paint(){
  C.forEach(c=>{
   if(c.p)c.live=isLive(c.p);
   else if(!wall&&c.i===cur&&main&&!mainDead)c.live=isLive(main);
-  const [k,t]=status(c);c.st.className='st '+k;c.st.textContent=t;c.tm.textContent=short(c);
+  const [k,t]=status(c);c.st.className='st '+k;c.st.textContent=t;const v=c.live&&vw(c);c.tm.textContent=v?(wall?'':short(c)+'　')+fm(v)+(wall?'':'人'):short(c);const l=line(c);if(c.pl!==l){c.pl=l;c.pf.innerHTML=l}
   c.el.classList.toggle('cur',!wall&&c.i===cur);c.el.classList.toggle('ear',ear===c);c.ab.hidden=!c.p;c.ab.setAttribute('aria-pressed',ear===c);setCard(c)});
+ [['b15',lay===15],['b8',lay===8],['p1',page===0],['p2',page===1],['rk',rank]].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));$('p1').hidden=$('p2').hidden=lay===15;
  const c=C[cur],[k,t]=status(c);
- $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`;$('mo').href=url(src(c));
+ $('mn').textContent=c.n;$('ms').className='st '+k;$('ms').textContent=t;$('mt').textContent=`${time(c)}，${src(c).ch}`+(vw(c)?`，${fm(vw(c))} 人觀看`:'');sched(c);$('mo').href=url(src(c));
  $('snd').textContent=sound?'關聲音':'開聲音';$('snd').className=sound?'on':'';$('snd').setAttribute('aria-pressed',sound);
  $('pat').setAttribute('aria-pressed',!!patrol);$('pat').textContent=patrol&&Date.now()>=LOCK?'巡邏：已鎖定101':'巡邏 10 秒';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===want));
+}
+function sched(c){
+ const h='目前 '+line(c);if($('pg').h!==h){$('pg').h=h;$('pg').innerHTML=h}
+ const p=PR[c.n],i=act(c).i,k=c.i+'/'+i;if($('sch').k===k)return;$('sch').k=k;
+ $('sch').hidden=!p;if(!p)return;
+ $('sch').querySelector('ol').innerHTML=p.cast?`<li>主辦未公布順序。卡司：${E(p.cast)}</li>`:(p.est?'<li>主辦只公布順序，時段為推估</li>':'')+p.l.map((x,j)=>`<li class="${j===i?'on':''}">${x.h} ${E(x.n)}</li>`).join('');
 }
 function chips(){const c=C[cur];$('src').innerHTML=c.s.length<2?'':c.s.map((s,i)=>`<button data-k="${i}" aria-pressed="${i===c.k}">${s.ch}</button>`).join('');$('src').hidden=c.s.length<2}
 function mainCard(){
@@ -206,9 +264,9 @@ function setSound(v){if(v&&ear){mu(ear);ear=null}sound=v;try{if(v){main.unMute()
 function stopPatrol(){clearInterval(patrol);patrol=null}
 function step(){if(Date.now()>=LOCK){if(cur!==0)select(0);return}select((cur+1)%C.length)}
 function rot(){$('box').classList.toggle('rot',wall&&innerHeight>innerWidth)}
-function setWall(v){
- wall=v;$('box').classList.toggle('wall',v);document.body.classList.toggle('lock',v);rot();
- if(v){stopPatrol();if(sound)ear=C[cur];sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:15;tip();$('exit').focus({preventScroll:true})}
+function setWall(v,l){
+ if(l)lay=l;page=0;$('box').classList.toggle('l8',v&&lay===8);const was=wall;wall=v;$('box').classList.toggle('wall',v);document.body.classList.toggle('lock',v);rot();
+ place();if(v){stopPatrol();if(!was&&sound)ear=C[cur];sound=false;try{main?.destroy()}catch(e){}main=null;mainKey='';$('mv').innerHTML='';want=want===5?5:15;tip();if(!was)$('exit').focus({preventScroll:true})}
  else{try{const w=+localStorage.nyeN;want=[5,8,15].includes(w)?w:8}catch(e){want=8}loadMain()}
  sync();
 }
@@ -218,7 +276,12 @@ function block(){
  $('snd').hidden=$('modes').hidden=$('pat').hidden=true;
  $('hint').textContent='點格內連結開啟原直播';mainCard();sync();
 }
-$('full').onclick=()=>setWall(true);$('exit').onclick=()=>setWall(false);
+const go=p=>{page=p;place();sync()};
+$('full').onclick=$('b15').onclick=()=>setWall(true,15);$('half').onclick=$('b8').onclick=()=>setWall(true,8);
+$('p1').onclick=()=>go(0);$('p2').onclick=()=>go(1);
+$('rk').onclick=()=>{rank=!rank;sortR();sync()};
+let sx,sy;$('wall').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('wall').addEventListener('touchend',e=>{if(!wall||lay!==8)return;const t=e.changedTouches[0],d=$('box').classList.contains('rot')?t.clientY-sy:t.clientX-sx;if(Math.abs(d)>50)go(d<0?1:0)},{passive:true});$('exit').onclick=()=>setWall(false);
 $('home').onclick=()=>{touched=true;stopPatrol();select(0)};
 $('snd').onclick=()=>setSound(!sound);
 $('pat').onclick=()=>{if(patrol)stopPatrol();else{patrol=setInterval(step,10000);step()}paint()};
@@ -240,10 +303,11 @@ setInterval(()=>{
   if(c.i===cur&&!wall&&main&&!c.live&&src(c).t<n&&n-mainAt>90000){let s;try{s=main.getPlayerState()}catch(e){}if(s!==2){mainKey='';loadMain()}}});
  paint();
 },1000);
-let last=0;setInterval(()=>{const m=Date.now()/60000|0;if(m!==last){last=m;sync()}},5000);
+let last=0;setInterval(()=>{const m=Date.now()/60000|0;if(m!==last){last=m;sortR();sync()}},5000);
+setInterval(pull,60000);
 window.onYouTubeIframeAPIReady=()=>{if(blocked)return;ready=true;loadMain();sync()};
 if(!location.protocol.startsWith('http'))block();
 else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=block;document.head.append(s);setTimeout(()=>{if(!ready)block()},12000)}
-chips();paint();
+sortR();chips();paint();pull();
 }
 </script></body></html>
