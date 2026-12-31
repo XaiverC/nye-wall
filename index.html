@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>跨年監控牆</title>
-<meta name="claude:search" content="2026/12/31 台灣各縣市跨年晚會與煙火直播的保全監控室螢幕牆。中央主螢幕加各縣市小螢幕，標示城市、開播時間與狀態，可切全牆 6×3、巡邏輪播與省流量模式，無法嵌入時提供 YouTube 原直播連結。">
+<meta name="claude:search" content="2026/12/31 台灣各縣市跨年晚會與煙火直播的保全監控室螢幕牆。中央主螢幕加各縣市小螢幕，標示城市、開播時間與狀態，可切全牆 3×5、巡邏輪播與省流量模式，無法嵌入時提供 YouTube 原直播連結。">
 <style>
 :root{color-scheme:dark;--bg:#0b1016;--rack:#141c25;--line:#2b3947;--ink:#e9f0f5;--dim:#9fb0be;--live:#35d07f;--wait:#f2b04a;--rec:#ff4d4f}
 *{box-sizing:border-box;min-width:0}
@@ -49,19 +49,18 @@ h1{font-size:20px;margin:0;flex:1}
 .a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .a .w{display:none}.a[aria-pressed=true]{background:var(--rec);border-color:var(--rec);color:#fff}.a[aria-pressed=true] .w{display:inline}.a[aria-pressed=true] .x{display:none}
 .wall .a{width:40px;height:36px;right:3px;bottom:3px}.c.ear{border-color:var(--rec);box-shadow:0 0 0 1px var(--rec)}
-#clk{display:none}
+.wall #nhk{display:none}
 #bar{display:none}
 .wall{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:flex;flex-direction:column}
 .wall.rot{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 .wall #bar{display:flex;gap:10px;align-items:center;height:44px;flex:none;padding:0 4px 0 10px;font-size:14px;white-space:nowrap;overflow:hidden}
 .wall #bar span{flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
-.wall #wall{flex:1;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:0 3px 3px}
+.wall #wall{flex:1;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:0 3px 3px}
 .wall .c{min-height:0}.wall .v{aspect-ratio:auto;flex:1;min-height:0}
 .wall .h{font-size:12px;line-height:1.25;padding:1px 5px;overflow:hidden}.wall .h b{flex-basis:100%}.wall .st{font-size:11px}
 .wall .st::before{width:6px;height:6px;margin-inline-end:3px}
 .wall .card{font-size:11px;padding:2px;gap:0}.wall .card strong{font-size:12px}.wall .card a{padding:2px}
-.wall #clk{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:4px;background:var(--rack);font-size:11px;line-height:1.3;color:var(--dim);overflow:hidden}
-#clk b{font-size:clamp(14px,2.2vmax,30px);color:var(--ink)}#clk b+span+b{color:var(--wait)}
+.wall #bar .n{flex:none;overflow:visible;color:var(--ink)}.wall #bar #k2{color:var(--wait);font-weight:700;font-size:18px}
 body.lock{overflow:hidden}
 section h2{font-size:18px;margin:24px 0 6px}
 section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{padding-inline-start:20px}section a{color:#8ecbff}
@@ -72,9 +71,9 @@ section p,section li{font-size:15px;color:var(--dim);max-width:70ch}section ul{p
 <div id="stage"><div id="mv"><div id="mp"></div></div>
 <div id="mb"><b id="mn"></b><span id="ms" class="st"></span><span class="n" id="mt" style="font-size:14px;color:var(--dim);order:9;flex:1 0 100%"></span><span style="flex:1"></span><button id="snd" aria-pressed="false">開聲音</button><a class="b" id="mo" target="_blank" rel="noopener">原直播</a></div>
 <div class="row" id="src"></div></div>
-<div class="row"><button id="full">全牆 6×3</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
+<div class="row"><button id="full">全牆 3×5</button><button id="pat" aria-pressed="false">巡邏 10 秒</button><button id="home">回台北101</button></div>
 <div class="row" id="modes"><span>同時播放</span><button data-n="5">省流量 5</button><button data-n="8">標準 8</button><button data-n="15">全部 15</button></div>
-<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint"></span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
+<div id="box"><div id="bar"><b>監控牆 15 路</b><span id="hint"></span><span class="n" id="k1"></span><span class="n" id="k2"></span><button id="exit">退出全牆</button></div><div id="wall"></div></div>
 <section><h2>無法同牆播放的場次</h2>
 <ul><li>日本 NHK 紅白：台灣時間 18:20 至 22:45（19:55 至 20:00 新聞）。NHK 未提供 YouTube 直播。NHK ONE 綜合台直播限日本境內且不能嵌入；台灣可看有線電視的 <a target="_blank" rel="noopener" href="https://nhkworldpremium.com/en/">NHK World Premium</a>，元旦 06:20 重播。</li>
 <li>雲林斗六：縣府頻道 18:36 查核時未見今晚場次。<a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ/streams">雲林縣政府直播頁</a></li>
@@ -123,7 +122,7 @@ function status(c){
  if(s.t>Date.now())return['','未開播'];
  return['',c.p||c.i===cur&&main?'連線中':'應已開播'];
 }
-$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button><button class="a" aria-pressed="false" aria-label="${c.n}聲音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div><div id="clk" class="n"><span>2026.12.31 台北時間</span><b id="k1"></b><span>距離 2027</span><b id="k2"></b><span id="k3"></span></div>';
+$('wall').innerHTML=C.map((c,i)=>`<div class="c" id="c${i}"><div class="h"><b>${c.n}</b><span class="st"></span><span class="n t" style="color:var(--dim);font-size:.92em"></span></div><div class="v"><div class="f"></div><div class="card"></div><button class="hit" aria-label="放大${c.n}"></button><button class="a" aria-pressed="false" aria-label="${c.n}聲音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div></div>`).join('')+'<div class="c" id="nhk"><div class="h"><b>日本紅白</b><span class="st" id="nst"></span><span class="n" style="color:var(--dim);font-size:.92em">18:20</span></div><div class="v"><div class="card"><strong>官方直播限日本</strong><span>台灣看第四台 NHK</span><span><a href="https://www.web.nhk/tv/g1" target="_blank" rel="noopener">NHK ONE</a><a href="https://www.nhk.or.jp/kouhaku/" target="_blank" rel="noopener">曲順</a></span></div></div></div>';
 C.forEach(c=>{const e=$('c'+c.i);c.el=e;c.f=e.querySelector('.f');c.card=e.querySelector('.card');c.st=e.querySelector('.st');c.tm=e.querySelector('.t');
  e.querySelector('.hit').onclick=()=>{touched=true;stopPatrol();if(ear){mu(ear);ear=null;sound=true}if(wall)setWall(false);select(c.i);scrollTo({top:0})};
  c.ab=e.querySelector('.a');c.ab.onclick=()=>hear(c)});
@@ -134,7 +133,7 @@ function hear(c){
  if(!off){if(sound)setSound(false);ear=c;un(c.p)}
  tip();paint();
 }
-const tip=t=>$('hint').textContent=t||(blocked?'點格內連結開啟原直播':ear?`目前聲音：${ear.n}。再按喇叭關閉，點畫面放大`:'點喇叭選一路聲音，點畫面放大'+(want===5?'（省流量，只播 5 路）':''));
+const tip=t=>$('hint').textContent=t||(blocked?'點格內連結開啟原直播':ear?`目前聲音：${ear.n}，再按喇叭關閉`:'點喇叭選聲音，點畫面放大'+(want===5?'（省流量，只播 5 路）':''));
 const fit=e=>{const w=e.clientWidth,h=e.clientHeight,k=Math.min(w/400,h/225);e.firstElementChild.style.transform=`scale(${k}) translate(-50%,-50%)`};
 const ro=new ResizeObserver(a=>a.forEach(x=>fit(x.target)));C.forEach(c=>ro.observe(c.el.querySelector('.v')));
 const kill=c=>{try{c.p?.destroy()}catch(e){}c.p=null;c.f.textContent='';c.live=false};
@@ -182,7 +181,6 @@ function paint(){
  $('snd').textContent=sound?'關聲音':'開聲音';$('snd').className=sound?'on':'';$('snd').setAttribute('aria-pressed',sound);
  $('pat').setAttribute('aria-pressed',!!patrol);$('pat').textContent=patrol&&Date.now()>=LOCK?'巡邏：已鎖定101':'巡邏 10 秒';
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===want));
- $('k3').textContent=blocked?'點格內連結開原直播':C.filter(c=>c.p).length+' 路播放，'+(ear?'聲音 '+ear.n:'全靜音');
 }
 function chips(){const c=C[cur];$('src').innerHTML=c.s.length<2?'':c.s.map((s,i)=>`<button data-k="${i}" aria-pressed="${i===c.k}">${s.ch}</button>`).join('');$('src').hidden=c.s.length<2}
 function mainCard(){
@@ -231,7 +229,7 @@ document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.bloc
 setInterval(()=>{
  const n=Date.now(),t=new Date(n).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}),d=Math.max(0,Math.ceil((NY-n)/1000)),
  x=d?`${p2(d/3600|0)}:${p2((d/60|0)%60)}:${p2(d%60)}`:'2027';
- $('now').textContent=$('k1').textContent=t;$('cd').textContent=d?'倒數 '+x:'2027 新年快樂';$('k2').textContent=x;
+ $('now').textContent=$('k1').textContent=t;$('cd').textContent=d?'倒數 '+x:'2027 新年快樂';$('k2').textContent=d?'倒數 '+x:'2027 新年快樂';
  const q=n<T(18,20)?['','未開播']:n>=T(22,45)?['','已結束']:n>=T(19,55)&&n<T(20,'00')?['','新聞中斷']:['live','播出中'];$('nst').className='st '+q[0];$('nst').textContent=q[1];
  const a=C[0];if(a.k===4&&!a.pin&&!a.auto&&n>=T(23,50)){a.auto=true;a.k=0;if(a.p)kill(a);if(cur===0)loadMain();sync()}
  if(ear?.p){let s;try{s=ear.p.getPlayerState()}catch(e){}if(s===2){const c=ear;ear=null;mu(c);try{c.p.playVideo()}catch(e){}tip('瀏覽器擋下此格聲音，請再按一次喇叭，或放大後按「開聲音」')}}
